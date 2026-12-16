@@ -1,0 +1,136 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "isbn": "9780000000001",
+      "genre": "Fantasy",
+      "publishedYear": 1937,
+      "description": "A hobbit joins a company of dwarves on a quest to reclaim a lost treasure.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 2,
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": "J.K. Rowling",
+      "isbn": "9780000000002",
+      "genre": "Fantasy",
+      "publishedYear": 1997,
+      "description": "A boy discovers he is a wizard and starts at Hogwarts.",
+      "status": "borrowed",
+      "dueDate": "2027-01-20"
+    },
+    {
+      "id": 3,
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "isbn": "9780000000003",
+      "genre": "Science Fiction",
+      "publishedYear": 1965,
+      "description": "A young noble's family takes control of a desert planet that holds the galaxy's most valuable resource.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 4,
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "isbn": "9780000000004",
+      "genre": "Science Fiction",
+      "publishedYear": 1984,
+      "description": "A washed-up hacker is hired for one last job in a world of corporations and artificial intelligence.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 5,
+      "title": "Murder on the Orient Express",
+      "author": "Agatha Christie",
+      "isbn": "9780000000005",
+      "genre": "Mystery",
+      "publishedYear": 1934,
+      "description": "A detective investigates a murder aboard a snowbound luxury train.",
+      "status": "borrowed",
+      "dueDate": "2027-01-15"
+    },
+    {
+      "id": 6,
+      "title": "The Hound of the Baskervilles",
+      "author": "Arthur Conan Doyle",
+      "isbn": "9780000000006",
+      "genre": "Mystery",
+      "publishedYear": 1902,
+      "description": "Sherlock Holmes looks into a family curse linked to a giant spectral dog on the moors.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 7,
+      "title": "The Rise and Fall of the Third Reich: A History of Nazi Germany",
+      "author": "William L. Shirer",
+      "isbn": "9780000000007",
+      "genre": "History",
+      "publishedYear": 1960,
+      "description": "A detailed account of how Nazi Germany came to power and how it was defeated.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 8,
+      "title": "Sapiens: A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "isbn": "9780000000008",
+      "genre": "History",
+      "publishedYear": 2011,
+      "description": "A sweeping look at how humans came to dominate the planet.",
+      "status": "borrowed",
+      "dueDate": "2027-01-30"
+    },
+    {
+      "id": 9,
+      "title": "Long Walk to Freedom",
+      "author": "Nelson Mandela",
+      "isbn": "9780000000009",
+      "genre": "Biography",
+      "publishedYear": 1994,
+      "description": "The autobiography of Nelson Mandela, from his childhood to his presidency.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 10,
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "isbn": "9780000000010",
+      "genre": "Biography",
+      "publishedYear": 2011,
+      "description": "The life of the Apple co-founder, based on many interviews with him.",
+      "status": "available",
+      "dueDate": null
+    },
+    {
+      "id": 11,
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "isbn": "9780000000011",
+      "genre": "Fiction",
+      "publishedYear": 1960,
+      "description": "A young girl in the American South watches her father defend a man falsely accused of a crime.",
+      "status": "borrowed",
+      "dueDate": "2027-01-25"
+    },
+    {
+      "id": 12,
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "isbn": "9780000000012",
+      "genre": "Fiction",
+      "publishedYear": 1925,
+      "description": "Set in 1920s New York, this novel follows a mysterious millionaire and his obsession with a lost love. The story is told by his neighbour, who watches the glamour of the era fade into tragedy. It explores wealth, ambition and the cost of chasing the past. It is often taught as a classic of American literature.",
+      "status": "available",
+      "dueDate": null
+    }
+  ]
+}
