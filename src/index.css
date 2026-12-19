@@ -444,3 +444,104 @@ nav a {
     animation-duration: 3s;
   }
 }
+
+.lead {
+  font-size: 1.15rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
+  background: #ffffff;
+  color: var(--text);
+  border: 2px solid var(--primary);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Comfortable touch targets */
+button,
+.button-link,
+nav a,
+input,
+select {
+  min-height: 44px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  main {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  nav {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .nav-spacer {
+    display: none;
+  }
+
+  .nav-user {
+    display: none;
+  }
+
+  .field {
+    flex-basis: 100%;
+  }
+
+  .filters button,
+  .form-actions button,
+  .actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .form-actions,
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  /* 16px inputs stop iOS from zooming in on focus */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1000px) {
+  .book-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
