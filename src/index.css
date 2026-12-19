@@ -316,3 +316,30 @@ button.danger {
   gap: 0.75rem;
   margin-top: 1rem;
 }
+
+textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #8a93a6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+  resize: vertical;
+}
+
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #9b1c1c;
+}
+
+.book-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 640px;
+  margin-top: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+}
