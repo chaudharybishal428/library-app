@@ -1,7 +1,7 @@
 import type { Book, BookInput } from "../types/book";
 
 // The JSON path lives in exactly one place. BASE_URL makes it work on GitHub Pages.
-const BOOKS_URL = `${import.meta.env.BASE_URL}data/books-x.json`;
+const BOOKS_URL = `${import.meta.env.BASE_URL}data/books.json`;
 const DELAY_MS = 400;
 
 interface BooksFile {
