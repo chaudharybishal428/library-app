@@ -7,6 +7,7 @@ interface FormFieldProps {
   type?: string;
   error?: string;
   autoComplete?: string;
+  multiline?: boolean;
 }
 
 export default function FormField({
@@ -18,22 +19,34 @@ export default function FormField({
   type = "text",
   error,
   autoComplete,
+  multiline = false,
 }: FormFieldProps) {
   const errorId = `${id}-error`;
+  const shared = {
+    id,
+    value,
+    onBlur,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? errorId : undefined,
+  };
 
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        autoComplete={autoComplete}
-        onChange={(e) => onChange(e.target.value)}
-        onBlur={onBlur}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-      />
+      {multiline ? (
+        <textarea
+          {...shared}
+          rows={4}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      ) : (
+        <input
+          {...shared}
+          type={type}
+          autoComplete={autoComplete}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      )}
       {error && (
         <p id={errorId} className="field-error">
           {error}
