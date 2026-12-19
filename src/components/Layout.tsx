@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { selectIsAuthenticated, useAuthStore } from "../store/authStore";
 
 export default function Layout() {
@@ -6,6 +6,8 @@ export default function Layout() {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
+  const location = useLocation();
+  const notice = (location.state as { notice?: string } | null)?.notice;
 
   function handleLogout() {
     logout();
@@ -39,6 +41,11 @@ export default function Layout() {
         </nav>
       </header>
       <main id="main-content">
+        {notice && (
+          <p className="notice" role="status">
+            {notice}
+          </p>
+        )}
         <Outlet />
       </main>
       <footer>

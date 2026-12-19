@@ -1,45 +1,62 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import ConfirmDialog from "../components/ConfirmDialog";
 import ErrorMessage from "../components/ErrorMessage";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { getBookById } from "../services/booksService";
-import type { Book } from "../types/book";
+import { useBooks } from "../hooks/useBooks";
+import { selectIsAuthenticated, useAuthStore } from "../store/authStore";
+import { useBooksStore } from "../store/booksStore";
 
 export default function BookDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const bookId = Number(id);
-  const invalidId = !Number.isInteger(bookId);
+  const navigate = useNavigate();
 
-  const [book, setBook] = useState<Book | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { books, loading, error, reload } = useBooks();
+  const removeBook = useBooksStore((state) => state.removeBook);
+  const isAuthenticated = useAuthStore(selectIsAuthenticated);
 
-  useEffect(() => {
-    if (invalidId) return;
-    let cancelled = false;
+  // Local UI state: only this page cares about the dialog
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
-    getBookById(bookId)
-      .then((data) => {
-        if (!cancelled) setBook(data);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Something went wrong.");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [bookId, invalidId]);
-
-  if (invalidId) return <ErrorMessage message="That is not a valid book id." />;
+  if (!Number.isInteger(bookId)) {
+    return <ErrorMessage message="That is not a valid book id." />;
+  }
   if (loading) return <LoadingSpinner label="Loading book..." />;
-  if (error) return <ErrorMessage message={error} />;
-  if (!book) return null;
+  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+
+  const book = books.find((b) => b.id === bookId);
+  if (!book) {
+    // Right after a delete the book is already gone while we navigate away
+    if (deleting) return <LoadingSpinner label="Deleting..." />;
+    return (
+      <>
+        <ErrorMessage message={`Book ${bookId} was not found.`} />
+        <p>
+          <Link to="/books">← Back to books</Link>
+        </p>
+      </>
+    );
+  }
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await removeBook(book.id);
+      navigate("/books", {
+        state: { notice: `"${book.title}" was deleted.` },
+      });
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Could not delete the book.",
+      );
+      setDeleting(false);
+      setConfirmOpen(false);
+    }
+  };
 
   return (
     <article>
@@ -57,6 +74,33 @@ export default function BookDetailsPage() {
         </span>
       </p>
       <p>{book.description}</p>
+
+      {deleteError && <ErrorMessage message={deleteError} />}
+
+      {isAuthenticated && (
+        <div className="actions">
+          <Link to={`/books/${book.id}/edit`} className="button-link">
+            Edit
+          </Link>
+          <button
+            type="button"
+            className="danger"
+            onClick={() => setConfirmOpen(true)}
+          >
+            Delete
+          </button>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Delete this book?"
+        message={`"${book.title}" will be removed from the library. This cannot be undone.`}
+        confirmLabel="Delete book"
+        busy={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </article>
   );
 }
