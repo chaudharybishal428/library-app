@@ -1,7 +1,7 @@
 import type { Book, BookInput } from "../types/book";
 
 // The JSON path lives in exactly one place. BASE_URL makes it work on GitHub Pages.
-const BOOKS_URL = `${import.meta.env.BASE_URL}data/books.json`;
+const BOOKS_URL = `${import.meta.env.BASE_URL}data/books-x.json`;
 const DELAY_MS = 400;
 
 interface BooksFile {
@@ -17,11 +17,24 @@ const delay = (ms: number = DELAY_MS): Promise<void> =>
 async function loadBooks(): Promise<Book[]> {
   if (cache) return cache;
 
-  const response = await fetch(BOOKS_URL);
+  let response: Response;
+  try {
+    response = await fetch(BOOKS_URL);
+  } catch {
+    throw new Error("Could not reach the server. Please check your connection.");
+  }
+
   if (!response.ok) {
     throw new Error(`Could not load books (HTTP ${response.status}).`);
   }
-  const data = (await response.json()) as BooksFile;
+
+  let data: BooksFile;
+  try {
+    data = (await response.json()) as BooksFile;
+  } catch {
+    throw new Error("The books data file could not be read.");
+  }
+
   cache = data.books;
   return cache;
 }
