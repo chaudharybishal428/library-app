@@ -1,8 +1,10 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
 import BooksPage from "./pages/BooksPage";
 import BookDetailsPage from "./pages/BookDetailsPage";
+import AddBookPage from "./pages/AddBookPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
@@ -14,6 +16,12 @@ export default function App() {
         <Route path="books" element={<BooksPage />} />
         <Route path="books/:id" element={<BookDetailsPage />} />
         <Route path="login" element={<LoginPage />} />
+
+        {/* Only logged-in users can reach routes inside this wrapper */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="books/new" element={<AddBookPage />} />
+        </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
