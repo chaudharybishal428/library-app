@@ -14,8 +14,16 @@ export default function Layout() {
     navigate("/login");
   }
 
+  function skipToContent() {
+    document.getElementById("main-content")?.focus();
+  }
+
   return (
     <div className="app">
+      <button type="button" className="skip-link" onClick={skipToContent}>
+        Skip to main content
+      </button>
+
       <header>
         <nav aria-label="Main navigation">
           <NavLink to="/" end>
@@ -40,7 +48,8 @@ export default function Layout() {
           )}
         </nav>
       </header>
-      <main id="main-content">
+
+      <main id="main-content" tabIndex={-1}>
         {notice && (
           <p className="notice" role="status">
             {notice}
@@ -48,6 +57,7 @@ export default function Layout() {
         )}
         <Outlet />
       </main>
+
       <footer>
         <small>Library Book Lending, coursework project</small>
       </footer>
