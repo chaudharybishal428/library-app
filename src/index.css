@@ -190,3 +190,43 @@ button.secondary {
   background: #e8ebf5;
   color: var(--text);
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 180px;
+  flex: 1 1 180px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #8a93a6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+
+button.secondary {
+  background: #e8ebf5;
+  color: var(--text);
+}
