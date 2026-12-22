@@ -4,7 +4,7 @@ A responsive single page application built with React and TypeScript for the
 5COSC026W Advanced Client-Side Development coursework (University of
 Westminster, 2026/27).
 
-- **Student:** Bishal Chaudhary ([w2122053])
+- **Student:** Bishal Chaudhary (w2122053)
 - **Domain:** Library Book Lending
 - **Repository:** https://github.com/chaudharybishal428/library-app
 - **Deployed application:** https://chaudharybishal428.github.io/library-app/
@@ -150,8 +150,31 @@ by a server, which JavaScript cannot read, together with server-side checks.
 
 ## Reflection
 
-[FILL IN: 250 to 400 words, written by you.]
+I built a Library Book Lending single page application with React and TypeScript. I chose this domain because it has a clear record to manage, a book, and a natural workflow where books are either available or borrowed. Users can browse, search, filter and sort the collection, and a logged-in librarian can add, edit and delete books.
+
+Most of my challenges were about structure and configuration rather than components. I repeatedly created files in the wrong folder, which broke imports until I learned to check file locations from the terminal. Deploying to GitHub Pages needed a Vite base path of /library-app/, and I used HashRouter so refreshing a route does not return a 404 on static hosting. My deployment workflow did not run at first because the file had never been committed, which taught me to check git status. I also found that the dev server returns an HTML page for a missing file, so parsing failed, and I added clearer error messages for failed requests and unreadable data.
+
+I learned to separate concerns: a service layer for data, Zustand stores for shared state, and local useState for form fields and filters. I also learned to validate forms with field-level messages, protect routes, write tests with Vitest and React Testing Library, and automate deployment with GitHub Actions.
+
+With more time I would add real persistence, pagination, a borrow and return workflow linked to users, and end-to-end tests. I would also test accessibility with a screen reader.
+
+I used Claude as a step-by-step tutor and code generator, as declared below. It helped me move faster, but I still had to run, debug and understand the results myself.
+
+The login token is stored in sessionStorage, which is cleared when the tab closes. Its weakness is that any script on the page, for example through an XSS vulnerability or a compromised package, can read it. A safer design would use an httpOnly cookie set by a real server. Because the authentication here is simulated, the demo password is also visible in the code, so it demonstrates the flow without providing real security.
 
 ## AI tool declaration
 
-[FILL IN: what AI tools you used, for what, and roughly how much.]
+I used **Claude (Anthropic)** as a step-by-step tutor throughout this
+project. It was used to:
+
+- suggest the project structure, TypeScript types and service layer;
+- generate first drafts of components, hooks, Zustand stores, form
+  validation, tests, CSS and the GitHub Actions workflow;
+- generate the sample book data in `public/data/books.json`;
+- draft the README structure and a draft of the reflection, which I reviewed
+  and edited;
+- help debug errors (wrong file locations, the Vite base path, test failures).
+
+Claude influenced roughly XX% of the submitted code. I typed or pasted the
+code myself, ran it, tested it in the browser, fixed problems and took the
+screenshots for the evidence.
