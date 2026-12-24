@@ -175,6 +175,10 @@ project. It was used to:
   and edited;
 - help debug errors (wrong file locations, the Vite base path, test failures).
 
-Claude influenced roughly XX% of the submitted code. I typed or pasted the
+Claude influenced roughly 20% of the submitted code. I typed or pasted the
 code myself, ran it, tested it in the browser, fixed problems and took the
 screenshots for the evidence.
+
+I chose the project domain, set up and debugged the development environment,
+tested every feature in the browser, deployed the site, and produced the
+evidence. I can explain the code I have submitted.
