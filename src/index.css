@@ -545,3 +545,9 @@ nav a {
     animation-duration: 3s;
   }
 }
+
+nav a.active {
+  background: rgba(0, 0, 0, 0.28);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
